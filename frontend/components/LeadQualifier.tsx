@@ -8,9 +8,9 @@ const ANNUAL_BUDGETS: AnnualBudget[] = ["Under $10k", "$10k-$50k", "$50k-$100k",
 const PURCHASE_TIMEFRAMES: PurchaseTimeframe[] = ["0-3 months", "3-6 months", "6-12 months", "12+ months"];
 
 const TIER = {
-  Hot:  { color: "#FF5757", bg: "rgba(255,87,87,0.12)",   border: "rgba(255,87,87,0.25)",   label: "Hot Lead"  },
-  Warm: { color: "#FF9F43", bg: "rgba(255,159,67,0.12)",  border: "rgba(255,159,67,0.25)",  label: "Warm Lead" },
-  Cold: { color: "#12C5BE", bg: "rgba(18,197,190,0.12)",  border: "rgba(18,197,190,0.25)",  label: "Cold Lead" },
+  Hot:  { color: "#12C5BE", bg: "rgba(18,197,190,0.12)",  border: "rgba(18,197,190,0.25)",  label: "Hot Lead"  },
+  Warm: { color: "#4AB8EE", bg: "rgba(74,184,238,0.12)",  border: "rgba(74,184,238,0.25)",  label: "Warm Lead" },
+  Cold: { color: "#8A9BB0", bg: "rgba(138,155,176,0.12)", border: "rgba(138,155,176,0.25)", label: "Cold Lead" },
 };
 
 const DEFAULT: LeadInput = {
