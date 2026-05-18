@@ -18,7 +18,10 @@ Return ONLY a valid JSON object with this exact structure:
 {
   "score": <integer 0-100>,
   "tier": <"Hot" | "Warm" | "Cold">,
-  "reasoning": [<array of 3-5 short bullet-point strings>]
+  "overview": "<20-50 word summary of the overall lead quality and fit>",
+  "strengths": "<20-50 words highlighting the strongest positive signals from this lead>",
+  "concerns": "<20-50 words identifying the key risks, gaps, or red flags>",
+  "recommendedActions": "<20-50 words on the best next steps to advance or disqualify this lead>"
 }
 
 Scoring guidelines:

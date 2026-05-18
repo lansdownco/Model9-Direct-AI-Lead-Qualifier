@@ -201,18 +201,19 @@ export default function LeadQualifier() {
                 </div>
               </div>
 
-              {/* Reasoning card */}
-              <div className="bg-[#0D1B32] border border-[#1E3050] rounded-2xl p-5 mb-4">
-                <p className="text-[11px] uppercase tracking-widest text-[#4A6A8A] font-semibold mb-4 font-ui">AI Analysis</p>
-                <ul className="space-y-3">
-                  {result.reasoning.map((pt, i) => (
-                    <li key={i} className="flex items-start gap-3 text-[14px] text-[#A8BCCF] font-ui leading-relaxed">
-                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full flex-shrink-0"
-                        style={{ background: TIER[result.tier].color }} />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
+              {/* Analysis sections */}
+              <div className="space-y-3 mb-4">
+                {([
+                  { label: "Assessment Overview",  text: result.overview },
+                  { label: "Strengths",             text: result.strengths },
+                  { label: "Concerns",              text: result.concerns },
+                  { label: "Recommended Actions",   text: result.recommendedActions },
+                ] as const).map(s => (
+                  <div key={s.label} className="bg-[#0D1B32] border border-[#1E3050] rounded-2xl p-5">
+                    <p className="text-[11px] uppercase tracking-widest text-[#4A6A8A] font-semibold mb-2 font-ui">{s.label}</p>
+                    <p className="text-[14px] text-[#A8BCCF] font-ui leading-relaxed">{s.text}</p>
+                  </div>
+                ))}
               </div>
 
               <button onClick={() => { setResult(null); setForm(DEFAULT); }}
@@ -342,16 +343,18 @@ export default function LeadQualifier() {
               {TIER[result.tier].label}
             </div>
           </div>
-          <div className="bg-[#0D1B32] border border-[#1E3050] rounded-2xl p-5">
-            <p className="text-[11px] uppercase tracking-widest text-[#4A6A8A] font-semibold mb-4 font-ui">AI Analysis</p>
-            <ul className="space-y-3">
-              {result.reasoning.map((pt, i) => (
-                <li key={i} className="flex items-start gap-3 text-[14px] text-[#A8BCCF] font-ui leading-relaxed">
-                  <span className="mt-[7px] w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: TIER[result.tier].color }} />
-                  {pt}
-                </li>
-              ))}
-            </ul>
+          <div className="space-y-3">
+            {([
+              { label: "Assessment Overview",  text: result.overview },
+              { label: "Strengths",             text: result.strengths },
+              { label: "Concerns",              text: result.concerns },
+              { label: "Recommended Actions",   text: result.recommendedActions },
+            ] as const).map(s => (
+              <div key={s.label} className="bg-[#0D1B32] border border-[#1E3050] rounded-2xl p-5">
+                <p className="text-[11px] uppercase tracking-widest text-[#4A6A8A] font-semibold mb-2 font-ui">{s.label}</p>
+                <p className="text-[14px] text-[#A8BCCF] font-ui leading-relaxed">{s.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       )}
