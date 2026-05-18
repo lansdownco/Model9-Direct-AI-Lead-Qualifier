@@ -359,7 +359,14 @@ export default function LeadQualifier() {
             ] as const).map(s => (
               <div key={s.label} className="bg-[#0D1B32] border border-[#1E3050] rounded-2xl p-5">
                 <p className="text-[11px] uppercase tracking-widest text-[#4A6A8A] font-semibold mb-2 font-ui">{s.label}</p>
-                <p className="text-[14px] text-[#A8BCCF] font-ui leading-relaxed">{s.text}</p>
+                <ul className="space-y-2">
+                  {s.text.map((pt, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-[14px] text-[#A8BCCF] font-ui leading-relaxed">
+                      <span className="mt-[8px] w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: TIER[result.tier].color }} />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
