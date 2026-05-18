@@ -19,8 +19,8 @@ export interface LeadInput {
 export interface QualificationResult {
   score: number;
   tier: "Hot" | "Warm" | "Cold";
-  overview: string;
-  strengths: string;
-  concerns: string;
-  recommendedActions: string;
+  overview: string[];
+  strengths: string[];
+  concerns: string[];
+  recommendedActions: string[];
 }
