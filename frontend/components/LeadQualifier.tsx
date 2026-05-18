@@ -185,7 +185,7 @@ export default function LeadQualifier() {
           {/* Result state */}
           {result && (
             <div className="animate-slideInRight">
-              <p className="text-[11px] uppercase tracking-[0.15em] text-[#4A6A8A] font-semibold mb-6 font-ui">Qualification Result</p>
+              <p className="font-display text-[22px] font-bold text-[#EEF2F8] mb-6">Qualification Result</p>
 
               {/* Score + tier */}
               <div className="flex items-center gap-6 mb-7">
