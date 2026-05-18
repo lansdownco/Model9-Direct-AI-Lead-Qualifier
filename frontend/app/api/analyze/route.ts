@@ -16,7 +16,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(result.output as QualificationResult);
   } catch (err) {
-    console.error("Analyze error:", err);
-    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("Analyze error:", msg);
+    return NextResponse.json({ error: msg }, { status: 500 });
   }
 }
